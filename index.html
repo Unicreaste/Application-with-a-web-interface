@@ -11,18 +11,25 @@
 </head>
 
 <body>
-    <aside class="side-toolbar" aria-label="Панель инструментов">
+    <!-- Боковая панель инструментов -->
+    <aside class="side-toolbar is-collapsed" id="side-toolbar">
 
-        <!-- Смена темы -->
-        <button id="butt" class="side-toolbar__button" type="button" title="Сменить тему" aria-label="Сменить тему">
-            <span id="text">☀</span>
-        </button>
+        <!-- Кнопка-язычок -->
+        <button type="button" id="toolbar-toggle" class="side-toolbar__toggle" aria-label="Открыть панель"
+            aria-expanded="false">‹‹</button>
 
-        <!-- Добавление пустого блока -->
-        <button id="add-block-btn" class="add-block-btn" type="button" title="Добавить блок"
-            aria-label="Добавить пустой блок">
-            +
-        </button>
+        <!-- Кнопки внутри панели -->
+        <div class="side-toolbar__tools">
+
+            <button id="butt" class="side-toolbar__button" type="button" title="Сменить тему">
+                <span id="text">☀</span>
+            </button>
+
+            <button id="add-block-btn" class="add-block-btn" type="button" title="Добавить блок">
+                +
+            </button>
+
+        </div>
 
     </aside>
     <div class="container">
@@ -165,6 +172,7 @@
     <script src="js/bridge.js"></script>
     <script src="js/drag_elem.js"></script>
     <script src="js/chat.js"></script>
+    <script src="js/toolbar.js"></script>
     <script src="js/button_light.js"></script>
     <script src="js/jsmediatags.min.js"></script>
     <script src="js/music.js"></script>
