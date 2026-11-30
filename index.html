@@ -3,11 +3,11 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Задачи и чат</title>
     <link rel="stylesheet" href="css/but_ligth_style.css">
     <link rel="stylesheet" href="css/Dragg_elem.css">
     <link rel="stylesheet" href="css/Chat_style.css">
     <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/currency.css">
 </head>
 
 <body>
@@ -164,6 +164,72 @@
                     </div>
                 </li>
 
+                <!-- Курс валют -->
+                <li class="tasks__item currency-box">
+
+                    <div class="currency-boxheader">
+                        <span class="currency-boxtitle">EXCHANGE RATES</span>
+                        <span class="currency-boxstatus">● ONLINE</span>
+                    </div>
+
+                    <div class="currency-boxlist">
+
+                        <!-- USD -->
+                        <div class="currency-boxitem" data-currency="USD">
+                            <div class="currency-boxinfo">
+                                <span class="currency-boxflag">🇺🇸</span>
+                                <span class="currency-boxname">USD</span>
+                            </div>
+
+                            <div class="currency-boxvalue">
+                                <span class="currency-boxprice">--.-- ₽</span>
+                                <span class="currency-boxchange"></span>
+                            </div>
+                        </div>
+
+                        <!-- EUR -->
+                        <div class="currency-boxitem" data-currency="EUR">
+                            <div class="currency-boxinfo">
+                                <span class="currency-boxflag">🇪🇺</span>
+                                <span class="currency-boxname">EUR</span>
+                            </div>
+
+                            <div class="currency-boxvalue">
+                                <span class="currency-boxprice">--.-- ₽</span>
+                                <span class="currency-boxchange"></span>
+                            </div>
+                        </div>
+
+                        <!-- CNY -->
+                        <div class="currency-boxitem" data-currency="CNY">
+                            <div class="currency-boxinfo">
+                                <span class="currency-boxflag">🇨🇳</span>
+                                <span class="currency-boxname">CNY</span>
+                            </div>
+
+                            <div class="currency-boxvalue">
+                                <span class="currency-boxprice">--.-- ₽</span>
+                                <span class="currency-boxchange"></span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="currency-boxfooter">
+
+                        <span class="currency-box__updated">
+                            Загрузка курсов...
+                        </span>
+
+                        <a href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noopener noreferrer"
+                            class="currency-box-source">
+                            SOURCE
+                        </a>
+
+                    </div>
+
+                </li>
+
             </ul>
         </section>
     </div>
@@ -175,6 +241,7 @@
     <script src="js/toolbar.js"></script>
     <script src="js/button_light.js"></script>
     <script src="js/jsmediatags.min.js"></script>
+    <script src="js/currency.js"></script>
     <script src="js/music.js"></script>
 </body>
 

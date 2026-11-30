@@ -1,0 +1,426 @@
+/* =========================================
+   MOTION DESK — CYBER FX
+   Futuristic financial HUD
+========================================= */
+
+.currency-box {
+    --fx-bg: #07131d;
+    --fx-text: #e9faff;
+    --fx-muted: #7895a5;
+    --fx-cyan: #53e7ff;
+    --fx-green: #53f5ad;
+    --fx-border: rgba(83, 231, 255, 0.25);
+    --fx-panel: rgba(83, 231, 255, 0.055);
+    --fx-line: rgba(83, 231, 255, 0.15);
+
+    position: absolute;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: initial;
+
+    width: 200px;
+    height: 270px;
+
+    padding: 13px;
+    gap: 10px;
+
+    box-sizing: border-box;
+
+    color: var(--fx-text);
+    text-align: left;
+
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(0, 204, 255, 0.18),
+            transparent 55%),
+        radial-gradient(ellipse at 0% 100%,
+            rgba(39, 255, 177, 0.09),
+            transparent 55%),
+        linear-gradient(145deg,
+            #0b1d2a,
+            #07131d 65%,
+            #091923);
+
+    border: 1px solid var(--fx-border);
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 18px rgba(0, 199, 255, 0.08),
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(83, 231, 255, 0.025);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+
+/* =========================================
+   DECORATIVE HUD GRID
+========================================= */
+
+.currency-box::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(83, 231, 255, 0.035) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(83, 231, 255, 0.035) 1px,
+            transparent 1px);
+
+    background-size: 18px 18px;
+
+    mask-image: linear-gradient(to bottom,
+            black,
+            transparent 90%);
+}
+
+
+/* Верхняя световая линия */
+
+.currency-box::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 14px;
+
+    width: 55px;
+    height: 2px;
+
+    background: var(--fx-cyan);
+
+    box-shadow:
+        0 0 7px var(--fx-cyan),
+        0 0 16px var(--fx-cyan);
+
+    pointer-events: none;
+}
+
+
+/* Контент поверх декора */
+
+.currency-box>* {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.currency-boxheader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid var(--fx-line);
+}
+
+.currency-boxtitle {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--fx-cyan);
+    white-space: nowrap;
+
+    text-shadow: 0 0 9px rgba(83, 231, 255, 0.4);
+}
+
+.currency-boxstatus {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 8px;
+    font-weight: 800;
+
+    letter-spacing: 0.5px;
+
+    color: var(--fx-green);
+
+    white-space: nowrap;
+
+    text-shadow: 0 0 8px rgba(83, 245, 173, 0.4);
+}
+
+/* Статус OFFLINE */
+.currency-boxstatus.offline {
+    color: #ff4d5e;
+    text-shadow: 0 0 8px rgba(255, 77, 94, 0.5);
+}
+
+
+/* =========================================
+   CURRENCY LIST
+========================================= */
+
+.currency-boxlist {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    justify-content: space-evenly;
+
+    gap: 5px;
+}
+
+.currency-boxitem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 4px;
+
+    min-height: 40px;
+
+    padding: 7px;
+
+    background: var(--fx-panel);
+
+    border: 1px solid rgba(83, 231, 255, 0.08);
+    border-radius: 9px;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.currency-boxitem:hover {
+    background: rgba(83, 231, 255, 0.1);
+
+    border-color: var(--fx-border);
+
+    transform: translateX(-2px);
+}
+
+.currency-boxitem:last-child {
+    border-bottom: 1px solid rgba(83, 231, 255, 0.08);
+}
+
+
+/* =========================================
+   FLAG AND CODE
+========================================= */
+
+.currency-boxinfo {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    min-width: 0;
+}
+
+.currency-boxflag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    font-size: 17px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 7px;
+}
+
+.currency-boxname {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.7px;
+
+    color: var(--fx-text);
+}
+
+
+/* =========================================
+   PRICE
+========================================= */
+
+.currency-boxvalue {
+    display: flex;
+    align-items: center;
+
+    gap: 3px;
+
+    white-space: nowrap;
+}
+
+.currency-boxprice {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 11px;
+    font-weight: 750;
+
+    font-variant-numeric: tabular-nums;
+
+    letter-spacing: -0.3px;
+
+    color: var(--fx-text);
+}
+
+
+/* =========================================
+   TREND
+========================================= */
+
+.currency-boxchange {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 13px;
+
+    font-size: 16px;
+    font-weight: 900;
+
+    transition: color 0.2s;
+}
+
+.currency-boxchange.up {
+    color: var(--fx-green);
+
+    text-shadow: 0 0 9px rgba(83, 245, 173, 0.45);
+}
+
+.currency-boxchange.down {
+    color: #ff647c;
+
+    text-shadow: 0 0 9px rgba(255, 100, 124, 0.35);
+}
+
+.currency-boxchange.neutral {
+    color: var(--fx-muted);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.currency-boxfooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 4px;
+
+    padding-top: 9px;
+
+    border-top: 1px solid var(--fx-line);
+}
+
+.currency-box__updated {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    color: var(--fx-muted);
+
+    letter-spacing: 0.1px;
+}
+
+.currency-box-source {
+    font-family: "Segoe UI", sans-serif;
+
+    font-size: 8px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    color: var(--fx-cyan);
+
+    text-decoration: none;
+
+    text-shadow: 0 0 8px rgba(83, 231, 255, 0.35);
+
+    transition:
+        color 0.2s,
+        text-shadow 0.2s;
+}
+
+.currency-box-source:hover {
+    color: white;
+
+    text-shadow:
+        0 0 8px var(--fx-cyan),
+        0 0 15px var(--fx-cyan);
+}
+
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+html[data-theme="light"] .currency-box {
+    --fx-text: #183746;
+    --fx-muted: #668797;
+    --fx-cyan: #087eaa;
+    --fx-green: #079b68;
+    --fx-border: rgba(8, 126, 170, 0.3);
+    --fx-panel: rgba(8, 126, 170, 0.055);
+    --fx-line: rgba(8, 126, 170, 0.17);
+
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(0, 175, 230, 0.15),
+            transparent 55%),
+        linear-gradient(145deg,
+            #f0fbff,
+            #deeff5 65%,
+            #d7ebf0);
+
+    box-shadow:
+        0 8px 25px rgba(24, 91, 117, 0.12),
+        inset 0 0 20px rgba(8, 126, 170, 0.035);
+}
+
+html[data-theme="light"] .currency-box::before {
+    background-image:
+        linear-gradient(rgba(8, 126, 170, 0.04) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(8, 126, 170, 0.04) 1px,
+            transparent 1px);
+}
+
+html[data-theme="light"] .currency-boxflag {
+    background: rgba(8, 126, 170, 0.07);
+    border-color: rgba(8, 126, 170, 0.1);
+}
