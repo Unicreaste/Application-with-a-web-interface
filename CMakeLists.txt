@@ -56,6 +56,9 @@ add_executable(myapp
 
     src/music_bridge.cpp
     src/music_bridge.h
+
+    src/datebook_manager.h
+    src/datebook_manager.cpp
 )
 
 target_link_libraries(myapp PRIVATE

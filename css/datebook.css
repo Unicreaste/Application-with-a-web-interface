@@ -1,0 +1,1402 @@
+/* ==========================================
+   DATEBOOK — MINI WIDGET
+========================================== */
+
+.datebook-box {
+    width: 320px;
+    height: 230px;
+
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: stretch;
+    justify-content: space-between;
+
+    text-align: left;
+
+    gap: 12px;
+}
+
+
+/* HEADER */
+
+.datebook-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.datebook-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.datebook-label {
+    font-size: 9px;
+    font-weight: 700;
+
+    letter-spacing: 1.8px;
+
+    color: var(--clock-number);
+    opacity: 0.7;
+}
+
+.datebook-title {
+    font-size: 19px;
+    font-weight: 700;
+
+    color: var(--block-text);
+}
+
+.datebook-icon {
+    font-size: 30px;
+
+    color: var(--clock-number);
+    opacity: 0.8;
+}
+
+
+/* EVENT LIST */
+
+.datebook-list {
+    flex: 1;
+
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+}
+
+.datebook-empty {
+    flex: 1;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 12px;
+
+    color: var(--clock-number);
+    opacity: 0.65;
+}
+
+
+/* FOOTER */
+
+.datebook-footer {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 9px;
+
+    border-top: 1px solid var(--block-border);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 0.6px;
+
+    color: var(--clock-number);
+    opacity: 0.75;
+}
+
+/* ==========================================
+   DATEBOOK EVENTS
+========================================== */
+
+.datebook-event {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--block-border);
+}
+
+.datebook-event:last-child {
+    border-bottom: none;
+}
+
+
+/* EVENT MARKER */
+
+.datebook-event-marker {
+    flex-shrink: 0;
+
+    width: 7px;
+    height: 7px;
+
+    margin-top: 5px;
+
+    background: var(--clock-second);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 7px var(--clock-second);
+}
+
+
+/* EVENT CONTENT */
+
+.datebook-event-content {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+
+/* DATE */
+
+.datebook-event-date {
+    font-size: 10px;
+
+    color: var(--clock-number);
+
+    opacity: 0.75;
+}
+
+
+/* TITLE */
+
+.datebook-event-title {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--block-text);
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+
+
+/* --------------------------------------------------
+ */
+
+
+/* ==========================================
+   DATEBOOK — MAIN WINDOW
+========================================== */
+
+.datebook-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: rgba(8, 12, 20, 0.48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.datebook-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* WINDOW */
+
+.datebook-window {
+    width: min(1100px, 100%);
+    height: min(760px, 100%);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+    gap: 24px;
+
+    color: var(--block-text);
+
+    background: rgba(125, 130, 145, 0.18);
+
+    border: 1px solid var(--block-border);
+    border-radius: 26px;
+
+    box-shadow: 0 25px 90px rgba(0, 0, 0, 0.25);
+
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+
+    transform: translateY(20px) scale(0.97);
+
+    transition:
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-radius 0.3s ease,
+        width 0.3s ease,
+        height 0.3s ease;
+}
+
+.datebook-overlay.is-open .datebook-window {
+    transform: translateY(0) scale(1);
+}
+
+
+/* HEADER */
+
+.datebook-window__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.datebook-window__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.datebook-window__heading h2 {
+    margin: 0;
+
+    font-size: 28px;
+    font-weight: 700;
+
+    color: var(--block-text);
+}
+
+
+/* ACTIONS */
+
+.datebook-window__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.datebook-window__button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid var(--block-border);
+    border-radius: 12px;
+
+    background: rgba(125, 130, 145, 0.14);
+
+    color: var(--block-text);
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.datebook-window__button:hover {
+    background: rgba(125, 130, 145, 0.28);
+    transform: scale(1.05);
+}
+
+.datebook-window__close {
+    font-size: 29px;
+    line-height: 1;
+}
+
+
+/* CONTENT */
+
+.datebook-window__content {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-top: 1px solid var(--block-border);
+}
+
+
+/* TEMPORARY PLACEHOLDER */
+
+.datebook-window__placeholder {
+    text-align: center;
+    color: var(--block-text);
+    opacity: 0.7;
+}
+
+.datebook-window__placeholder-icon {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.datebook-window__placeholder-title {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.datebook-window__placeholder p {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/* MAXIMIZED */
+
+.datebook-overlay.is-maximized {
+    padding: 0;
+}
+
+.datebook-window.is-maximized {
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+
+    border-radius: 0;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .datebook-overlay {
+        padding: 10px;
+    }
+
+    .datebook-window {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .datebook-window__heading h2 {
+        font-size: 23px;
+    }
+
+}
+
+
+
+
+/* ==========================================
+   DATEBOOK — CALENDAR LAYOUT
+========================================== */
+
+.datebook-window__content {
+    display: block;
+    overflow: hidden;
+    padding-top: 20px;
+}
+
+.datebook-calendar {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* TOOLBAR */
+
+.datebook-calendar__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.datebook-calendar__month-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.datebook-calendar__nav,
+.datebook-calendar__today {
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--block-border);
+    border-radius: 10px;
+
+    background: rgba(125, 130, 145, 0.12);
+
+    color: var(--block-text);
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.datebook-calendar__nav {
+    width: 36px;
+    font-size: 23px;
+}
+
+.datebook-calendar__today {
+    padding: 0 13px;
+    font-size: 12px;
+}
+
+.datebook-calendar__nav:hover,
+.datebook-calendar__today:hover {
+    background: rgba(125, 130, 145, 0.25);
+}
+
+.datebook-calendar__month-title {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: var(--block-text);
+
+    text-transform: capitalize;
+}
+
+
+/* MAIN LAYOUT */
+
+.datebook-calendar__layout {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 0.8fr);
+
+    gap: 22px;
+}
+
+.datebook-calendar__month {
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+/* WEEKDAYS */
+
+.datebook-calendar__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    text-align: center;
+}
+
+.datebook-calendar__weekdays span {
+    padding: 9px 0;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    color: var(--clock-number);
+    opacity: 0.7;
+}
+
+
+/* DAY GRID */
+
+.datebook-calendar__grid {
+    flex: 1;
+    min-height: 0;
+
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+
+    gap: 5px;
+}
+
+.datebook-day {
+    position: relative;
+
+    min-width: 0;
+    min-height: 55px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    background: rgba(125, 130, 145, 0.08);
+
+    color: var(--block-text);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.datebook-day:hover {
+    background: rgba(125, 130, 145, 0.2);
+}
+
+.datebook-day__number {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.datebook-day--outside {
+    opacity: 0.3;
+}
+
+/* ==========================================
+   TODAY — СЕГОДНЯ
+========================================== */
+
+.datebook-day--today {
+    border-color: color-mix(in srgb,
+            var(--clock-second) 35%,
+            transparent);
+
+    background: color-mix(in srgb,
+            var(--clock-second) 5%,
+            transparent);
+}
+
+.datebook-day--today .datebook-day__number {
+    color: var(--clock-second);
+    font-weight: 800;
+}
+
+/* Маленькая точка — индикатор сегодняшнего дня */
+
+.datebook-day--today::after {
+    content: "";
+
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--clock-second);
+
+    box-shadow: 0 0 7px var(--clock-second);
+}
+
+
+/* ==========================================
+   SELECTED — ВЫБРАННЫЙ ДЕНЬ
+========================================== */
+
+.datebook-day--selected {
+    background: color-mix(in srgb,
+            var(--clock-second) 17%,
+            transparent);
+
+    border-color: var(--clock-second);
+
+    box-shadow:
+        inset 0 0 0 1px color-mix(in srgb,
+            var(--clock-second) 25%,
+            transparent),
+        0 3px 12px rgba(0, 0, 0, 0.06);
+
+    transform: translateY(-1px);
+
+    z-index: 1;
+}
+
+.datebook-day--selected .datebook-day__number {
+    color: var(--block-text);
+    font-weight: 800;
+}
+
+
+/* Сегодня и выбранный день одновременно */
+
+.datebook-day--today.datebook-day--selected {
+    background: color-mix(in srgb,
+            var(--clock-second) 19%,
+            transparent);
+}
+
+.datebook-day--today.datebook-day--selected .datebook-day__number {
+    color: var(--clock-second);
+}
+
+.datebook-day__markers {
+    display: flex;
+    gap: 4px;
+
+    margin-top: 9px;
+}
+
+.datebook-day__dot {
+    width: 5px;
+    height: 5px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--clock-second);
+
+    box-shadow: 0 0 5px var(--clock-second);
+}
+
+
+/* SELECTED DAY PANEL */
+
+.datebook-calendar__day-panel {
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 18px;
+
+    background: rgba(125, 130, 145, 0.1);
+
+    overflow: hidden;
+}
+
+.datebook-calendar__selected-date {
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--block-border);
+
+    font-size: 16px;
+    font-weight: 700;
+
+    color: var(--block-text);
+
+    text-transform: capitalize;
+}
+
+.datebook-calendar__events {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    padding-top: 15px;
+
+    overflow-y: auto;
+}
+
+.datebook-calendar__empty {
+    margin: auto;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--clock-number);
+    opacity: 0.7;
+}
+
+
+/* EVENT CARD */
+
+.datebook-calendar__event {
+    padding: 12px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 12px;
+
+    background: rgba(125, 130, 145, 0.1);
+}
+
+.datebook-calendar__event-time {
+    margin-bottom: 7px;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    color: var(--clock-second);
+}
+
+.datebook-calendar__event-title {
+    font-size: 13px;
+    font-weight: 700;
+
+    color: var(--block-text);
+
+    overflow-wrap: anywhere;
+}
+
+.datebook-calendar__event-description {
+    margin-top: 7px;
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: var(--clock-number);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+
+    .datebook-calendar__layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(300px, 1fr) minmax(180px, 0.7fr);
+
+        overflow-y: auto;
+    }
+
+    .datebook-calendar__day-panel {
+        min-height: 180px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .datebook-calendar__toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .datebook-calendar__month-title {
+        font-size: 18px;
+    }
+
+    .datebook-day {
+        padding: 6px;
+        min-height: 45px;
+    }
+
+    .datebook-day__number {
+        font-size: 11px;
+    }
+
+    .datebook-calendar__day-panel {
+        padding: 12px;
+    }
+
+}
+
+/* ==========================================
+   DATEBOOK — LIGHT THEME REFINEMENT
+========================================== */
+
+html[data-theme="light"] .datebook-overlay {
+    background: rgba(31, 61, 54, 0.28);
+}
+
+
+/* MAIN WINDOW */
+
+html[data-theme="light"] .datebook-window {
+    background: linear-gradient(145deg,
+            #dff2ef 0%,
+            #ffffff 100%);
+
+    border-color: rgba(48, 82, 74, 0.18);
+
+    box-shadow:
+        0 25px 80px rgba(31, 61, 54, 0.14),
+        0 4px 16px rgba(31, 61, 54, 0.06);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+
+/* WINDOW HEADER */
+
+html[data-theme="light"] .datebook-window__content {
+    border-top-color: rgba(48, 82, 74, 0.16);
+}
+
+html[data-theme="light"] .datebook-window__heading h2 {
+    color: #1f3d36;
+}
+
+
+/* TOOLBAR */
+
+html[data-theme="light"] .datebook-calendar__nav,
+html[data-theme="light"] .datebook-calendar__today {
+    background: #ffffff;
+
+    border-color: rgba(48, 82, 74, 0.16);
+
+    color: #1f3d36;
+
+    box-shadow: 0 2px 7px rgba(31, 61, 54, 0.05);
+}
+
+html[data-theme="light"] .datebook-calendar__nav:hover,
+html[data-theme="light"] .datebook-calendar__today:hover {
+    background: #eaf6f3;
+    border-color: rgba(48, 82, 74, 0.3);
+}
+
+html[data-theme="light"] .datebook-calendar__month-title {
+    color: #1f3d36;
+}
+
+
+/* WEEKDAYS */
+
+html[data-theme="light"] .datebook-calendar__weekdays span {
+    color: #52736b;
+    opacity: 1;
+}
+
+
+/* DAY CELLS */
+
+html[data-theme="light"] .datebook-day {
+    background: #ffffff;
+
+    border-color: rgba(48, 82, 74, 0.09);
+
+    color: #1f3d36;
+
+    box-shadow: 0 2px 6px rgba(31, 61, 54, 0.035);
+}
+
+html[data-theme="light"] .datebook-day:hover {
+    background: #f0faf7;
+
+    border-color: rgba(48, 82, 74, 0.22);
+
+    box-shadow: 0 4px 10px rgba(31, 61, 54, 0.07);
+}
+
+html[data-theme="light"] .datebook-day--outside {
+    background: #f2f7f5;
+    opacity: 0.55;
+}
+
+
+/* TODAY */
+
+html[data-theme="light"] .datebook-day--today {
+    background: #f0faf7;
+
+    border-color: rgba(48, 82, 74, 0.28);
+}
+
+html[data-theme="light"] .datebook-day--today .datebook-day__number {
+    color: #d83b36;
+}
+
+
+/* SELECTED DAY */
+
+html[data-theme="light"] .datebook-day--selected {
+    background: #dff2ef;
+
+    border-color: #69a99a;
+
+    box-shadow:
+        inset 0 0 0 1px rgba(48, 82, 74, 0.12),
+        0 4px 12px rgba(31, 61, 54, 0.1);
+}
+
+html[data-theme="light"] .datebook-day--selected .datebook-day__number {
+    color: #1f3d36;
+}
+
+
+/* TODAY + SELECTED */
+
+html[data-theme="light"] .datebook-day--today.datebook-day--selected {
+    background: #d9eee8;
+}
+
+html[data-theme="light"] .datebook-day--today.datebook-day--selected .datebook-day__number {
+    color: #d83b36;
+}
+
+
+/* SELECTED DAY PANEL */
+
+html[data-theme="light"] .datebook-calendar__day-panel {
+    background: linear-gradient(160deg,
+            #eaf6f3 0%,
+            #ffffff 100%);
+
+    border-color: rgba(48, 82, 74, 0.14);
+}
+
+html[data-theme="light"] .datebook-calendar__selected-date {
+    color: #1f3d36;
+    border-bottom-color: rgba(48, 82, 74, 0.15);
+}
+
+
+/* EVENT CARDS */
+
+html[data-theme="light"] .datebook-calendar__event {
+    background: #ffffff;
+
+    border-color: rgba(48, 82, 74, 0.12);
+
+    box-shadow: 0 3px 10px rgba(31, 61, 54, 0.045);
+}
+
+html[data-theme="light"] .datebook-calendar__event-title {
+    color: #1f3d36;
+}
+
+html[data-theme="light"] .datebook-calendar__event-description {
+    color: #617d75;
+}
+
+
+/* EMPTY STATE */
+
+html[data-theme="light"] .datebook-calendar__empty {
+    color: #617d75;
+    opacity: 1;
+}
+
+/* ==========================================
+   DATEBOOK — EVENT EDITOR
+========================================== */
+
+.datebook-window {
+    position: relative;
+    overflow: hidden;
+}
+
+.datebook-editor {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(8, 12, 20, 0.55);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.datebook-editor.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+
+/* PANEL */
+
+.datebook-editor__panel {
+    width: min(500px, 100%);
+    max-height: 100%;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    padding: 25px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 20px;
+
+    background: var(--block-bg);
+    color: var(--block-text);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    transform: translateY(12px) scale(0.98);
+
+    transition: transform 0.25s ease;
+}
+
+.datebook-editor.is-open .datebook-editor__panel {
+    transform: translateY(0) scale(1);
+}
+
+
+/* HEADER */
+
+.datebook-editor__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.datebook-editor__header h3 {
+    margin: 5px 0 0;
+
+    font-size: 21px;
+    color: var(--block-text);
+}
+
+
+/* FIELDS */
+
+.datebook-editor__field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--block-text);
+}
+
+.datebook-editor__field input,
+.datebook-editor__field textarea {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 11px 13px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 10px;
+
+    outline: none;
+
+    background: var(--clock-face-bg);
+    color: var(--block-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.datebook-editor__field textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.datebook-editor__field input:focus,
+.datebook-editor__field textarea:focus {
+    border-color: var(--clock-second);
+
+    box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.1);
+}
+
+
+/* DATE FIELDS */
+
+.datebook-editor__dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+
+/* ALL DAY */
+
+.datebook-editor__checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 12px;
+    color: var(--block-text);
+
+    cursor: pointer;
+}
+
+.datebook-editor__checkbox input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: var(--clock-second);
+
+    cursor: pointer;
+}
+
+
+/* ERROR */
+
+.datebook-editor__error {
+    min-height: 16px;
+
+    font-size: 12px;
+    color: #e53935;
+}
+
+
+/* ACTIONS */
+
+.datebook-editor__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-top: 5px;
+}
+
+.datebook-editor__cancel,
+.datebook-editor__save {
+    min-height: 40px;
+
+    padding: 0 17px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        filter 0.2s ease;
+}
+
+.datebook-editor__cancel {
+    border: 1px solid var(--block-border);
+
+    background: transparent;
+    color: var(--block-text);
+}
+
+.datebook-editor__save {
+    border: none;
+
+    background: var(--block-border);
+    color: #ffffff;
+}
+
+.datebook-editor__cancel:hover,
+.datebook-editor__save:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.datebook-editor__save:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* EVENT EDIT BUTTON */
+
+.datebook-calendar__event-edit {
+    align-self: flex-start;
+
+    margin-top: 12px;
+    padding: 6px 10px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--block-text);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.datebook-calendar__event-edit:hover {
+    background: rgba(125, 130, 145, 0.2);
+    transform: translateY(-1px);
+}
+
+
+@media (max-width: 500px) {
+
+    .datebook-editor__panel {
+        padding: 18px;
+    }
+
+    .datebook-editor__dates {
+        grid-template-columns: 1fr;
+    }
+
+    .datebook-editor__actions {
+        flex-direction: column-reverse;
+    }
+
+    .datebook-editor__actions button {
+        width: 100%;
+    }
+
+}
+
+
+
+/* DELETE EVENT BUTTON */
+
+.datebook-editor__delete {
+    min-height: 40px;
+    padding: 0 15px;
+
+    margin-right: auto;
+
+    border: 1px solid rgba(229, 57, 53, 0.35);
+    border-radius: 10px;
+
+    background: rgba(229, 57, 53, 0.08);
+    color: #e53935;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.datebook-editor__delete:hover {
+    background: rgba(229, 57, 53, 0.17);
+    transform: translateY(-1px);
+}
+
+.datebook-editor__delete:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+}
+
+@media (max-width: 500px) {
+
+    .datebook-editor__delete {
+        width: 100%;
+        margin-right: 0;
+    }
+
+}
+
+
+/* ==========================================
+   DATEBOOK — ADD EVENT
+========================================== */
+
+.datebook-calendar__add-event {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    align-self: flex-start;
+
+    margin-top: 14px;
+    margin-bottom: 5px;
+
+    padding: 10px 15px;
+
+    border: 1px solid var(--block-border);
+    border-radius: 11px;
+
+    background: transparent;
+    color: var(--block-text);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.datebook-calendar__add-event span {
+    font-size: 20px;
+    line-height: 14px;
+    font-weight: 400;
+}
+
+.datebook-calendar__add-event:hover {
+    background: rgba(125, 130, 145, 0.15);
+    border-color: var(--clock-second);
+    transform: translateY(-1px);
+}
+
+.datebook-calendar__add-event:active {
+    transform: scale(0.98);
+}
+
+.datebook-editor__delete[hidden] {
+    display: none !important;
+}

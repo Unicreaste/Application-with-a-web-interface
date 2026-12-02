@@ -9,6 +9,7 @@
 #include "chat_manager.h"
 #include "theme_manager.h"
 #include "music_bridge.h"
+#include "datebook_manager.h"
 
 #include <QWebEngineView>
 #include <QWebEngineSettings>
@@ -73,6 +74,9 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent)
 
         // Создаём менеджер чата до регистрации в WebChannel
         m_chatManager = std::make_unique<ChatManager>(*m_database);
+
+        m_datebookManager = std::make_unique<DatebookManager>(*m_database);
+
         m_themeManager = std::make_unique<ThemeManager>();
 
         m_webChannel = new QWebChannel(this);
@@ -83,6 +87,7 @@ MainWindow::MainWindow(QWidget *parent) : QWidget(parent)
 
         m_webChannel->registerObject(QStringLiteral("taskPositions"), m_taskPositions.get());
         m_webChannel->registerObject(QStringLiteral("chatManager"), m_chatManager.get());
+        m_webChannel->registerObject(QStringLiteral("datebookManager"), m_datebookManager.get());
         m_webChannel->registerObject(QStringLiteral("themeManager"), m_themeManager.get());
 
         m_web->page()->setWebChannel(m_webChannel);

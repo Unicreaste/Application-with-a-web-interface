@@ -210,7 +210,7 @@
         statusElement?.classList.add('offline');
 
         if (updatedElement) {
-
+ 
             updatedElement.textContent = hasLoadedRates
                 ? 'Нет связи. Показаны последние данные'
                 : 'Не удалось загрузить курсы';

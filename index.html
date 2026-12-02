@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/Chat_style.css">
     <link rel="stylesheet" href="css/music.css">
     <link rel="stylesheet" href="css/currency.css">
+    <link rel="stylesheet" href="css/datebook.css">
 </head>
 
 <body>
@@ -229,8 +230,227 @@
                     </div>
 
                 </li>
+                <!-- Календарь -->
+                <li class="tasks__item datebook-box" id="task-datebook">
+
+                    <div class="datebook-header">
+
+                        <div class="datebook-heading">
+                            <span class="datebook-title">Календарь</span>
+                        </div>
+
+                        <div class="datebook-icon">
+                            ◷
+                        </div>
+
+                    </div>
+
+                    <div class="datebook-list" id="datebook-list">
+
+                        <div class="datebook-empty">
+                            Нет запланированных событий
+                        </div>
+
+                    </div>
+
+                </li>
 
             </ul>
+            <!-- ==========================================
+     DATEBOOK — MAIN WINDOW
+========================================== -->
+
+            <div class="datebook-overlay" id="datebook-overlay" aria-hidden="true">
+
+                <section class="datebook-window" id="datebook-window" role="dialog" aria-modal="true"
+                    aria-labelledby="datebook-window-title">
+
+                    <header class="datebook-window__header">
+
+                        <div class="datebook-window__heading">
+                            <h2 id="datebook-window-title">Календарь</h2>
+                        </div>
+
+                        <div class="datebook-window__actions">
+
+                            <button class="datebook-window__button" id="datebook-maximize" type="button"
+                                aria-label="Развернуть на весь экран" title="Развернуть на весь экран">
+                                ⛶
+                            </button>
+
+                            <button class="datebook-window__button datebook-window__close" id="datebook-close"
+                                type="button" aria-label="Закрыть календарь" title="Закрыть">
+                                ×
+                            </button>
+
+                        </div>
+
+                    </header>
+
+                    <main class="datebook-window__content">
+
+                        <section class="datebook-calendar">
+
+                            <!-- ПЕРЕКЛЮЧЕНИЕ МЕСЯЦЕВ -->
+
+                            <div class="datebook-calendar__toolbar">
+
+                                <div class="datebook-calendar__month-nav">
+
+                                    <button class="datebook-calendar__nav" id="datebook-prev-month" type="button"
+                                        aria-label="Предыдущий месяц">‹</button>
+
+                                    <button class="datebook-calendar__today" id="datebook-today"
+                                        type="button">Сегодня</button>
+
+                                    <button class="datebook-calendar__nav" id="datebook-next-month" type="button"
+                                        aria-label="Следующий месяц">›</button>
+
+                                </div>
+
+                                <h3 class="datebook-calendar__month-title" id="datebook-current-month"></h3>
+
+                            </div>
+
+
+                            <!-- СЕТКА И СОБЫТИЯ -->
+
+                            <div class="datebook-calendar__layout">
+
+                                <div class="datebook-calendar__month">
+
+                                    <div class="datebook-calendar__weekdays">
+                                        <span>ПН</span>
+                                        <span>ВТ</span>
+                                        <span>СР</span>
+                                        <span>ЧТ</span>
+                                        <span>ПТ</span>
+                                        <span>СБ</span>
+                                        <span>ВС</span>
+                                    </div>
+
+                                    <div class="datebook-calendar__grid" id="datebook-calendar-grid"></div>
+
+                                </div>
+
+
+                                <!-- СОБЫТИЯ ВЫБРАННОГО ДНЯ -->
+
+                                <aside class="datebook-calendar__day-panel">
+
+                                    <div class="datebook-calendar__selected-date" id="datebook-selected-date"></div>
+
+                                    <button type="button" class="datebook-calendar__add-event" id="datebook-add-event">
+                                        <span>+</span>
+                                        Добавить событие
+                                    </button>
+
+                                    <div class="datebook-calendar__events" id="datebook-day-events">
+
+                                        <div class="datebook-calendar__empty">
+                                            Загрузка событий...
+                                        </div>
+
+                                    </div>
+
+                                </aside>
+
+                            </div>
+
+                        </section>
+
+                    </main>
+
+                    <!-- ==========================================
+     DATEBOOK — EVENT EDITOR
+========================================== -->
+
+                    <div class="datebook-editor" id="datebook-editor" aria-hidden="true">
+
+                        <form class="datebook-editor__panel" id="datebook-editor-form">
+
+                            <div class="datebook-editor__header">
+
+                                <div>
+                                    <span class="datebook-label">EVENT DETAILS</span>
+                                    <h3 id="datebook-editor-heading">Редактирование события</h3>
+                                </div>
+
+                                <button type="button" class="datebook-window__button" id="datebook-editor-close"
+                                    aria-label="Закрыть">×</button>
+
+                            </div>
+
+
+                            <label class="datebook-editor__field">
+                                Название
+
+                                <input type="text" id="datebook-edit-title" maxlength="150" required
+                                    placeholder="Название события">
+                            </label>
+
+
+                            <label class="datebook-editor__field">
+                                Описание
+
+                                <textarea id="datebook-edit-description" rows="4"
+                                    placeholder="Описание события"></textarea>
+                            </label>
+
+
+                            <div class="datebook-editor__dates">
+
+                                <label class="datebook-editor__field">
+                                    Начало
+
+                                    <input type="datetime-local" id="datebook-edit-start" required>
+                                </label>
+
+                                <label class="datebook-editor__field">
+                                    Окончание
+
+                                    <input type="datetime-local" id="datebook-edit-end" required>
+                                </label>
+
+                            </div>
+
+
+                            <label class="datebook-editor__checkbox">
+
+                                <input type="checkbox" id="datebook-edit-all-day">
+
+                                <span>Событие на весь день</span>
+
+                            </label>
+
+
+                            <div class="datebook-editor__error" id="datebook-editor-error" role="alert"></div>
+
+
+                            <div class="datebook-editor__actions">
+
+                                <button type="button" class="datebook-editor__delete" id="datebook-editor-delete"
+                                    hidden>
+                                    Удалить событие
+                                </button>
+
+                                <button type="button" class="datebook-editor__cancel" id="datebook-editor-cancel">
+                                    Отмена
+                                </button>
+
+                                <button type="submit" class="datebook-editor__save" id="datebook-editor-save">
+                                    Сохранить изменения
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
         </section>
     </div>
 
@@ -243,6 +463,7 @@
     <script src="js/jsmediatags.min.js"></script>
     <script src="js/currency.js"></script>
     <script src="js/music.js"></script>
+    <script src="js/datebook.js"></script>
 </body>
 
 </html>

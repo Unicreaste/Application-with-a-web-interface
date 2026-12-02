@@ -5,9 +5,14 @@ const taskElements = tasksListElement
 
 let taskPositions = null;
 let activeElement = null;
+
 let shiftX = 0;
 let shiftY = 0;
 
+let dragStartX = 0;
+let dragStartY = 0;
+
+let isDragging = false;
 let positionsLoaded = false;
 
 let positionsReady = false;
@@ -416,7 +421,12 @@ function startDrag(evt) {
 
     activeElement = evt.currentTarget;
 
-    activeElement.classList.add('selected');
+    // Запоминаем точку нажатия
+    dragStartX = evt.clientX;
+    dragStartY = evt.clientY;
+
+    // Пока считаем действие обычным кликом
+    isDragging = false;
 
     const rect = activeElement.getBoundingClientRect();
 
@@ -428,14 +438,32 @@ function startDrag(evt) {
 
     evt.preventDefault();
 }
-
 // --------------------------------------------------
 // ПЕРЕМЕЩЕНИЕ БЛОКА
 // --------------------------------------------------
 
 function onDrag(evt) {
+
     if (!activeElement || !tasksListElement) {
         return;
+    }
+
+    // Проверяем, превысило ли движение порог в 5 пикселей
+    if (!isDragging) {
+
+        const distance = Math.hypot(
+            evt.clientX - dragStartX,
+            evt.clientY - dragStartY
+        );
+
+        if (distance < 5) {
+            return;
+        }
+
+        // Теперь это полноценное перетаскивание
+        isDragging = true;
+
+        activeElement.classList.add('selected');
     }
 
     const parentRect = tasksListElement.getBoundingClientRect();
@@ -464,30 +492,60 @@ function onDrag(evt) {
 // ЗАВЕРШЕНИЕ ПЕРЕТАСКИВАНИЯ И СОХРАНЕНИЕ ПОЗИЦИИ
 // --------------------------------------------------
 
-function stopDrag() {
+function stopDrag(evt) {
+
     if (activeElement) {
+
         const task = activeElement;
 
-        task.classList.remove('selected');
+        // Проверяем смещение и в момент отпускания мыши.
+        // Это страхует от ситуации, когда mousemove не успел сработать.
+        if (!isDragging && evt) {
 
-        if (
-            taskPositions &&
-            typeof taskPositions.savePosition === 'function'
-        ) {
-            taskPositions.savePosition(
-                task.id,
-                parseFloat(task.style.left) || 0,
-                parseFloat(task.style.top) || 0
+            const distance = Math.hypot(
+                evt.clientX - dragStartX,
+                evt.clientY - dragStartY
             );
+
+            if (distance >= 5) {
+                onDrag(evt);
+            }
+        }
+
+        if (isDragging) {
+
+            // Завершение перетаскивания
+            task.classList.remove('selected');
+
+            // Сохраняем новую позицию
+            if (
+                taskPositions &&
+                typeof taskPositions.savePosition === 'function'
+            ) {
+                taskPositions.savePosition(
+                    task.id,
+                    parseFloat(task.style.left) || 0,
+                    parseFloat(task.style.top) || 0
+                );
+            }
+
+        } else if (task.id === 'task-datebook') {
+
+            // Обычный клик по мини-календарю
+            document.dispatchEvent(
+                new CustomEvent('datebook:open')
+            );
+
         }
 
         activeElement = null;
     }
 
+    isDragging = false;
+
     document.removeEventListener('mousemove', onDrag);
     document.removeEventListener('mouseup', stopDrag);
 }
-
 // --------------------------------------------------
 // ЗАПРЕТ СТАНДАРТНОГО ПЕРЕТАСКИВАНИЯ ИЗОБРАЖЕНИЙ
 // --------------------------------------------------

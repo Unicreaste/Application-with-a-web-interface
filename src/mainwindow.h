@@ -23,6 +23,7 @@ class QWebChannel;
 class TaskPositions;
 class ChatManager;
 class MusicBridge;
+class DatebookManager;
 
 class MainWindow : public QWidget
 {
@@ -50,6 +51,7 @@ class MainWindow : public QWidget
     std::unique_ptr<TaskPositions> m_taskPositions;
 
     std::unique_ptr<ChatManager> m_chatManager;
+    std::unique_ptr<DatebookManager> m_datebookManager;
     std::unique_ptr<ThemeManager> m_themeManager;
 
     QWebChannel *m_webChannel = nullptr;
